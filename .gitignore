@@ -1,0 +1,12 @@
+.vs/
+bin/
+obj/
+*.user
+
+.vs/
+webapp/.vs/
+**/bin/
+**/obj/
+*.user
+*.mdf
+*.ldf

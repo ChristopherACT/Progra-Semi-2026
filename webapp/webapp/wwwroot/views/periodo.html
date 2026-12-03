@@ -1,0 +1,72 @@
+<form id="frmPeriodo">
+    <div class="card theme-secondary" style="min-width:700px;">
+        <div class="card-header">
+            <div class="d-flex">
+                Administracion de Periodos
+
+                <div class="ms-auto">
+                    <button data-form="periodo" type="button" class="btn-close" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row p-1">
+                <div class="col-3 col-md-2">PERIODO</div>
+                <div class="col-9 col-md-6">
+                    <input type="text" required maxlength="25" class="form-control" id="txtPeriodoPeriodo" name="txtPeriodoPeriodo" />
+                </div>
+            </div>
+            <div class="row p-1">
+                <div class="col-3 col-md-2">FECHA</div>
+                <div class="col-9 col-md-6">
+                    <input type="date" required class="form-control" id="txtFechaPeriodo" name="txtFechaPeriodo" />
+                </div>
+            </div>
+        </div>
+        <div class="card-footer fg-2">
+            <div class="col-12 text-center">
+                <input type="submit" class="btn btn-outline-primary" value="Guardar" />
+                <input type="reset" class="btn btn-outline-warnig" value="Nuevo" />
+                <input onclick="formActivo = 'periodo'; abrirVentana('busqueda_periodo')" type="button" class="btn btn-outline-success" value="Buscar" />
+            </div>
+        </div>
+    </div>
+</form>
+<script>
+var accionPeriodo = 'nuevo',
+    idPeriodo = 0;
+frmPeriodo.addEventListener('submit', e => {
+    e.preventDefault();
+    guardarPeriodo();
+});
+frmPeriodo.addEventListener('reset', e => {
+    e.preventDefault();
+    nuevoPeriodo();
+});
+async function guardarPeriodo() {
+    let datos = {
+        periodo: txtPeriodoPeriodo.value.trim(),
+        fecha: txtFechaPeriodo.value
+    };
+    if (accionPeriodo == 'modificar') {
+        datos.idPeriodo = idPeriodo;
+    }
+    if (await guardarDatos('Periodos', idPeriodo, datos, accionPeriodo)) {
+        nuevoPeriodo();
+        if (typeof listarPeriodos === 'function') listarPeriodos(valorBuscar('txtBuscarPeriodo'));
+        if (typeof mostrarPeriodosMatricula === 'function') mostrarPeriodosMatricula();
+    }
+}
+function nuevoPeriodo() {
+    accionPeriodo = "nuevo";
+    idPeriodo = 0;
+    txtPeriodoPeriodo.value = "";
+    txtFechaPeriodo.value = "";
+}
+function modificarPeriodo(periodo) {
+    accionPeriodo = "modificar";
+    idPeriodo = periodo.idPeriodo;
+    txtPeriodoPeriodo.value = periodo.periodo.trim();
+    txtFechaPeriodo.value = String(periodo.fecha).substring(0, 10);
+}
+</script>

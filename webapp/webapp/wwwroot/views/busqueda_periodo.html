@@ -1,0 +1,64 @@
+<form id="frmBusquedaPeriodo">
+    <div class="card theme-secondary" style="min-width:700px;">
+        <div class="card-header">
+            <div class="d-flex">
+                Busqueda de Periodos
+
+                <div class="ms-auto">
+                    <button data-form="busqueda_periodo" type="button" class="btn-close" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <table id="tblConsultaPeriodos" class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th colspan="3">
+                            <input type="search" class="form-control" placeholder="Buscar periodos por nombre, fecha"
+                                   name="txtBuscarPeriodo" id="txtBuscarPeriodo" />
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>PERIODO</th>
+                        <th>FECHA</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</form>
+<script>
+listarPeriodos();
+
+txtBuscarPeriodo.addEventListener('keyup', e => {
+    listarPeriodos(txtBuscarPeriodo.value);
+});
+async function listarPeriodos(buscar='') {
+    let periodos = await obtenerDatos(buscar, 'Periodos'),
+        filas = '';
+    periodos.forEach(periodo => {
+        filas += `
+                <tr onClick='mostrarDatosPeriodo(${attr(periodo)})'>
+                    <td>${esc(periodo.periodo.trim())}</td>
+                    <td>${new Date(periodo.fecha).toLocaleDateString("en-GB")}</td>
+                    <td><input type="button" onClick='eliminarPeriodo(${attr(periodo)}, event)'  class="btn btn-outline-danger btn-sm" value="DEL" /></td>
+                </tr>
+            `;
+    });
+    document.querySelector("#tblConsultaPeriodos > tbody").innerHTML = filas;
+}
+async function eliminarPeriodo(periodo, e) {
+    e.stopPropagation();
+
+    if (confirm(`Esta seguro de eliminar ${periodo.periodo.trim()}?`)) {
+        if (await eliminarDatos('Periodos', periodo.idPeriodo)) {
+            listarPeriodos(txtBuscarPeriodo.value || '');
+        }
+    }
+}
+function mostrarDatosPeriodo(periodo) {
+    modificarPeriodo(periodo);
+}
+</script>

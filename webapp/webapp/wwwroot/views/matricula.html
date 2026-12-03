@@ -1,0 +1,126 @@
+<form id="frmMatricula">
+    <div class="card theme-secondary" style="min-width:700px;">
+        <div class="card-header">
+            <div class="d-flex">
+                Administracion de Matriculas
+
+                <div class="ms-auto">
+                    <button data-form="matricula" type="button" class="btn-close" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row p-1">
+                <div class="col-3 col-md-2">ALUMNO</div>
+                <div class="col-8 col-md-4">
+                    <input list="dlsAlumnos" required autocomplete="off" type="text" class="form-control" id="txtAlumnoMatricula" name="txtAlumnoMatricula" />
+                    <datalist id="dlsAlumnos"></datalist>
+                </div>
+                <div class="col-1 col-md-1">
+                    <a href="javascript:;" onclick="formActivo = 'matricula'; abrirVentana('busqueda_alumno');"
+                       title="Buscar Alumnos" id="btnBuscarAlumnoMatricula">
+                        <span class="material-symbols-outlined">
+                            person_search
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <div class="row p-1">
+                <div class="col-3 col-md-2">PERIODO</div>
+                <div class="col-9 col-md-4">
+                    <input list="dlsPeriodos" required autocomplete="off" type="text" class="form-control" id="txtPeriodoMatricula" name="txtPeriodoMatricula" />
+                    <datalist id="dlsPeriodos"></datalist>
+                </div>
+            </div>
+            <div class="row p-1">
+                <div class="col-3 col-md-2">FECHA</div>
+                <div class="col-9 col-md-8">
+                    <input type="date" class="form-control" id="txtFechaMatricula" name="txtFechaMatricula" />
+                </div>
+            </div>
+        </div>
+        <div class="card-footer fg-2">
+            <div class="col-12 text-center">
+                <input type="submit" class="btn btn-outline-primary" value="Guardar" />
+                <input type="reset" class="btn btn-outline-warnig" value="Nuevo" />
+                <input onclick="formActivo = 'matricula'; abrirVentana('busqueda_matricula')" type="button" class="btn btn-outline-success" value="Buscar" />
+            </div>
+        </div>
+    </div>
+</form>
+<script>
+var accionMatricula = 'nuevo',
+    idMatricula = 0;
+frmMatricula.addEventListener('submit', e => {
+    e.preventDefault();
+    guardarMatricula();
+});
+frmMatricula.addEventListener('reset', e => {
+    e.preventDefault();
+    nuevoMatricula();
+});
+mostrarAlumnosMatricula();
+mostrarPeriodosMatricula();
+async function mostrarAlumnosMatricula() { 
+    let alumnos = await obtenerDatos('', 'Alumnos'),
+        filas = '';
+    alumnos.forEach(alumno => {
+        filas += `<option data-idalumno="${alumno.idAlumno}" value="${esc(alumno.nombre.trim())}"></option>`;
+    });
+    dlsAlumnos.innerHTML = filas;
+}
+async function mostrarPeriodosMatricula() {
+    let periodos = await obtenerDatos('', 'Periodos'),
+        filas = '';
+    periodos.forEach(periodo => {
+        filas += `<option data-idperiodo="${periodo.idPeriodo}" value="${esc(periodo.periodo.trim())}"></option>`;
+    });
+    dlsPeriodos.innerHTML = filas;
+}
+async function guardarMatricula() {
+    let datos = {
+        idAlumno: obtenerIdForaneo('Alumno'),
+        idPeriodo: obtenerIdForaneo('Periodo'),
+        fecha: txtFechaMatricula.value
+    };
+    if (datos.idAlumno <= 0) { 
+        mensajeError("Por favor seleccione un alumno a matricular");
+        return;
+    }
+    if (datos.idPeriodo <= 0) {
+        mensajeError("Por favor seleccione un periodo");
+        return;
+    }
+    if (!datos.fecha) {
+        mensajeError("Por favor seleccione la fecha de la matricula");
+        return;
+    }
+    if (accionMatricula == 'modificar') {
+        datos.idMatricula = idMatricula;
+    }
+    if (await guardarDatos('Matriculas', idMatricula, datos, accionMatricula)) {
+        nuevoMatricula();
+        if (typeof listarMatriculas === 'function') listarMatriculas(valorBuscar('txtBuscarMatricula'));
+    }
+}
+function obtenerIdForaneo(tabla = 'Alumno') { 
+    let $options = $(`#dls${tabla}s`);
+    if ($options.length == 0) return 0;
+    const foraneoSeleccionado = Array.from($options[0].options).find(option => option.value.trim() === $(`#txt${tabla}Matricula`).val().trim());
+    return Number(foraneoSeleccionado?.dataset[`id${tabla.toLowerCase()}`] || 0);
+}
+function nuevoMatricula() {
+    accionMatricula = "nuevo";
+    idMatricula = 0;
+    txtAlumnoMatricula.value = "";
+    txtPeriodoMatricula.value = "";
+    txtFechaMatricula.value = "";
+}
+function modificarMatricula(matricula) {
+    accionMatricula = "modificar";
+    idMatricula = matricula.idMatricula;
+    txtAlumnoMatricula.value = matricula.alumno.nombre.trim();
+    txtPeriodoMatricula.value = matricula.periodo.periodo.trim();
+    txtFechaMatricula.value = String(matricula.fecha).substring(0, 10);
+}
+</script>

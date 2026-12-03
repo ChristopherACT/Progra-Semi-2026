@@ -1,0 +1,74 @@
+<form id="frmBusquedaAlumno">
+    <div class="card theme-secondary" style="min-width:700px;">
+        <div class="card-header">
+            <div class="d-flex">
+                Busqueda de Alumnos
+
+                <div class="ms-auto">
+                    <button data-form="busqueda_alumno" type="button" class="btn-close" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <table id="tblConsultaAlumnos" class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th colspan="6">
+                            <input type="search" class="form-control" placeholder="Buscar alumnos por codigo, nombre"
+                                   name="txtBuscarAlumno" id="txtBuscarAlumno" />
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>CODIGO</th>
+                        <th>NOMBRE</th>
+                        <th>DIRECCION</th>
+                        <th>TELEFONO</th>
+                        <th>EMAIL</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</form>
+<script>
+listarAlumnos();
+
+txtBuscarAlumno.addEventListener('keyup', e => {
+    listarAlumnos(txtBuscarAlumno.value);
+});
+async function listarAlumnos(buscar='') {
+    let alumnos = await obtenerDatos(buscar, 'Alumnos'),
+        filas = '';
+    alumnos.forEach(alumno => {
+        filas += `
+                <tr onClick='mostrarDatosAlumno(${attr(alumno)})'>
+                    <td>${esc(alumno.codigo)}</td>
+                    <td>${esc(alumno.nombre)}</td>
+                    <td>${esc(alumno.direccion)}</td>
+                    <td>${esc(alumno.telefono)}</td>
+                    <td>${esc(alumno.email)}</td>
+                    <td><input type="button" onClick='eliminarAlumno(${attr(alumno)}, event)'  class="btn btn-outline-danger btn-sm" value="DEL" /></td>
+                </tr>
+            `;
+    });
+    document.querySelector("#tblConsultaAlumnos > tbody").innerHTML = filas;
+}
+async function eliminarAlumno(alumno, e) {
+    e.stopPropagation();
+
+    if (confirm(`Esta seguro de eliminar ${alumno.nombre.trim()}?`)) {
+        if (await eliminarDatos('Alumnos', alumno.idAlumno)) {
+            listarAlumnos(txtBuscarAlumno.value || '');
+        }
+    }
+}
+function mostrarDatosAlumno(alumno) {
+    if (formActivo == "matricula") {
+        txtAlumnoMatricula.value = alumno?.nombre?.trim() || '';
+    } else {
+        modificarAlumno(alumno);
+    }
+}
+</script>

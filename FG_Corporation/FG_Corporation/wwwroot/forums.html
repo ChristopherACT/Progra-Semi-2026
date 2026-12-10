@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FG Corporation — Foros</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-logo" href="feed.html">
+            <img src="assets/logo.jpg" alt="FG Corporation">
+            <span>FG_CORPORATION</span>
+        </a>
+
+        <div class="navbar-tabs is-centered">
+            <a class="navbar-tab" href="feed.html">Feed</a>
+            <a class="navbar-tab" href="mods.html">Mods</a>
+            <a class="navbar-tab" href="groups.html">Grupos</a>
+            <a class="navbar-tab" href="servers.html">Servidores</a>
+            <a class="navbar-tab active" href="forums.html">Foros</a>
+            <a class="navbar-tab" href="chat.html">Chat</a>
+        </div>
+
+        <div class="navbar-user">
+            <a class="navbar-profile" href="profile.html" title="Mi perfil">
+                <span class="navbar-username" id="navbar-username"></span>
+                <div class="avatar-badge" id="navbar-avatar">?</div>
+            </a>
+            <button class="btn-logout" id="logout-btn" type="button">Salir</button>
+        </div>
+    </nav>
+
+    <main class="page-main narrow">
+        <!-- Vista: lista de temas -->
+        <section id="forum-list-view">
+            <div class="page-head">
+                <div>
+                    <h1>Foros</h1>
+                    <p>Conversa, pregunta y comparte con la comunidad.</p>
+                </div>
+                <button class="btn primary" id="add-thread-btn" type="button">Nuevo tema</button>
+            </div>
+
+            <div class="filter-row" id="forum-filters"></div>
+            <p class="muted mod-count" id="forum-count"></p>
+            <div class="server-list" id="forum-list"></div>
+        </section>
+
+        <!-- Vista: detalle de un tema -->
+        <section id="forum-thread-view" hidden>
+            <button class="link-btn forum-back" id="forum-back" type="button">&larr; Volver a los foros</button>
+            <div class="page-head">
+                <div>
+                    <h1 id="thread-title"></h1>
+                    <p id="thread-sub"></p>
+                </div>
+            </div>
+
+            <div id="thread-posts"></div>
+
+            <h2 class="section-title" id="reply-title">Responder</h2>
+            <form class="forum-reply-form" id="reply-form" novalidate>
+                <div id="reply-alert" class="alert"></div>
+                <textarea id="reply-content" maxlength="2000" placeholder="Escribe tu respuesta..."></textarea>
+                <div class="modal-actions">
+                    <button type="submit" class="btn primary" id="reply-submit">Responder</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Modal: nuevo tema (POST /api/forums/threads) -->
+    <div class="modal-backdrop" id="thread-modal" role="dialog" aria-modal="true" aria-labelledby="thread-modal-title">
+        <div class="modal">
+            <h2 id="thread-modal-title">Nuevo tema</h2>
+            <div id="thread-alert" class="alert"></div>
+            <form id="thread-form" novalidate>
+                <div class="field">
+                    <label for="thr-category">Categoria</label>
+                    <select id="thr-category"></select>
+                </div>
+                <div class="field">
+                    <label for="thr-title">Titulo</label>
+                    <input type="text" id="thr-title" maxlength="150" required placeholder="¿Sobre que quieres hablar?">
+                </div>
+                <div class="field">
+                    <label for="thr-content">Mensaje</label>
+                    <textarea id="thr-content" maxlength="2000" rows="5" placeholder="Escribe el contenido de tu tema..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="thread-cancel">Cancelar</button>
+                    <button type="submit" class="btn primary" id="thread-submit">Publicar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/forums.js"></script>
+</body>
+</html>

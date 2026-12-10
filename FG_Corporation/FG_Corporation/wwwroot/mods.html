@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FG Corporation — Mods</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-logo" href="feed.html">
+            <img src="assets/logo.jpg" alt="FG Corporation">
+            <span>FG_CORPORATION</span>
+        </a>
+
+        <div class="navbar-tabs is-centered">
+            <a class="navbar-tab" href="feed.html">Feed</a>
+            <a class="navbar-tab active" href="mods.html">Mods</a>
+            <a class="navbar-tab" href="groups.html">Grupos</a>
+            <a class="navbar-tab" href="servers.html">Servidores</a>
+            <a class="navbar-tab" href="forums.html">Foros</a>
+            <a class="navbar-tab" href="chat.html">Chat</a>
+        </div>
+
+        <div class="navbar-user">
+            <a class="navbar-profile" href="profile.html" title="Mi perfil">
+                <span class="navbar-username" id="navbar-username"></span>
+                <div class="avatar-badge" id="navbar-avatar">?</div>
+            </a>
+            <button class="btn-logout" id="logout-btn" type="button">Salir</button>
+        </div>
+    </nav>
+
+    <main class="page-main">
+        <div class="page-head">
+            <div>
+                <h1>Mods</h1>
+                <p>Explora, descarga y comparte mods de la comunidad.</p>
+            </div>
+            <button class="btn primary" id="add-mod-btn" type="button">Subir mod</button>
+        </div>
+
+        <div class="mod-toolbar">
+            <input type="search" id="mod-search" class="mod-search" maxlength="100" placeholder="Buscar por titulo, juego, autor o etiqueta..." aria-label="Buscar mods">
+            <select id="mod-game" class="mod-select" aria-label="Filtrar por juego">
+                <option value="">Todos los juegos</option>
+            </select>
+            <select id="mod-sort" class="mod-select" aria-label="Ordenar">
+                <option value="recent">Mas recientes</option>
+                <option value="downloads">Mas descargados</option>
+                <option value="rating">Mejor calificados</option>
+                <option value="likes">Mas me gusta</option>
+            </select>
+        </div>
+
+        <div class="filter-row" id="mod-tags"></div>
+        <p class="muted mod-count" id="mod-count"></p>
+
+        <div class="mod-grid" id="mod-grid"></div>
+        <div class="mod-more"><button class="btn" id="mod-more-btn" type="button" hidden>Cargar mas</button></div>
+    </main>
+
+    <!-- Modal: subir mod (POST /api/mods/upload + POST /api/mods) -->
+    <div class="modal-backdrop" id="mod-modal" role="dialog" aria-modal="true" aria-labelledby="mod-modal-title">
+        <div class="modal modal-wide">
+            <h2 id="mod-modal-title">Subir mod</h2>
+            <div id="mod-alert" class="alert"></div>
+            <form id="mod-form" novalidate>
+                <div class="field">
+                    <label for="mod-title">Titulo</label>
+                    <input type="text" id="mod-title" maxlength="150" required placeholder="Texturas realistas HD">
+                </div>
+                <div class="modal-grid mod-grid-2">
+                    <div class="field">
+                        <label for="mod-game-input">Juego compatible</label>
+                        <select id="mod-game-input" required>
+                            <option value="">Elige un juego</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="mod-version">Version</label>
+                        <input type="text" id="mod-version" maxlength="20" required placeholder="v1.0">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="mod-desc">Descripcion</label>
+                    <textarea id="mod-desc" maxlength="5000" placeholder="Que hace tu mod, caracteristicas, requisitos..."></textarea>
+                </div>
+                <div class="field">
+                    <label for="mod-notes">Notas de instalacion / version (opcional)</label>
+                    <textarea id="mod-notes" maxlength="3000" placeholder="1. Descomprime el archivo&#10;2. Copia la carpeta en el directorio del juego"></textarea>
+                </div>
+
+                <div class="field">
+                    <label>Portada (opcional)</label>
+                    <button type="button" class="dropzone" id="cover-dropzone">
+                        <span class="dropzone-title">Arrastra una imagen o haz clic</span>
+                        <span class="dropzone-sub">.jpg, .png o .webp · maximo 10 MB</span>
+                    </button>
+                    <input type="file" id="cover-input" accept="image/jpeg,image/png,image/webp" hidden>
+                    <div class="upload-previews" id="cover-preview"></div>
+                </div>
+
+                <div class="field">
+                    <label>Archivo del mod</label>
+                    <div class="post-switch" id="mod-source-switch">
+                        <button type="button" class="btn primary" data-source="file">Subir archivo</button>
+                        <button type="button" class="btn" data-source="link">Pegar enlace</button>
+                    </div>
+                    <div id="mod-file-box">
+                        <button type="button" class="dropzone" id="mod-dropzone">
+                            <span class="dropzone-title">Arrastra tu mod aqui</span>
+                            <span class="dropzone-sub" id="mod-dropzone-sub">.zip, .rar o .7z</span>
+                        </button>
+                        <input type="file" id="mod-file-input" accept=".zip,.rar,.7z" hidden>
+                        <div class="mod-file-chip" id="mod-file-chip" hidden></div>
+                    </div>
+                    <div id="mod-link-box" hidden>
+                        <input type="url" id="mod-link" class="mod-link-input" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="mod-tags-input">Etiquetas (separadas por coma, maximo 8)</label>
+                    <input type="text" id="mod-tags-input" placeholder="texturas, hd, realismo">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="mod-cancel">Cancelar</button>
+                    <button type="submit" class="btn primary" id="mod-submit">Publicar mod</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/mods.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FG Corporation — Grupos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-logo" href="feed.html">
+            <img src="assets/logo.jpg" alt="FG Corporation">
+            <span>FG_CORPORATION</span>
+        </a>
+
+        <div class="navbar-tabs is-centered">
+            <a class="navbar-tab" href="feed.html">Feed</a>
+            <a class="navbar-tab" href="mods.html">Mods</a>
+            <a class="navbar-tab active" href="groups.html">Grupos</a>
+            <a class="navbar-tab" href="servers.html">Servidores</a>
+            <a class="navbar-tab" href="forums.html">Foros</a>
+            <a class="navbar-tab" href="chat.html">Chat</a>
+        </div>
+
+        <div class="navbar-user">
+            <a class="navbar-profile" href="profile.html" title="Mi perfil">
+                <span class="navbar-username" id="navbar-username"></span>
+                <div class="avatar-badge" id="navbar-avatar">?</div>
+            </a>
+            <button class="btn-logout" id="logout-btn" type="button">Salir</button>
+        </div>
+    </nav>
+
+    <main class="page-main narrow">
+        <div class="page-head">
+            <div>
+                <h1>Grupos</h1>
+                <p>Descubre comunidades, unete y crea las tuyas.</p>
+            </div>
+            <button class="btn primary" id="add-group-btn" type="button">Crear grupo</button>
+        </div>
+
+        <div class="mod-toolbar group-toolbar">
+            <input type="search" id="group-search" class="mod-search" maxlength="100" placeholder="Buscar grupos por nombre, descripcion o creador..." aria-label="Buscar grupos">
+            <select id="group-sort" class="mod-select" aria-label="Ordenar">
+                <option value="recent">Mas recientes</option>
+                <option value="members">Mas miembros</option>
+                <option value="name">Nombre (A-Z)</option>
+            </select>
+        </div>
+
+        <div class="filter-row" id="group-filters"></div>
+        <p class="muted mod-count" id="group-count"></p>
+        <div class="server-list" id="group-list"></div>
+    </main>
+
+    <!-- Modal: crear grupo (POST /api/groups) -->
+    <div class="modal-backdrop" id="group-modal" role="dialog" aria-modal="true" aria-labelledby="group-modal-title">
+        <div class="modal">
+            <h2 id="group-modal-title">Crear grupo</h2>
+            <div id="group-alert" class="alert"></div>
+            <form id="group-form" novalidate>
+                <div class="field">
+                    <label for="grp-name">Nombre</label>
+                    <input type="text" id="grp-name" maxlength="100" required placeholder="Constructores de Minecraft">
+                </div>
+                <div class="field">
+                    <label for="grp-desc">Descripcion (opcional)</label>
+                    <textarea id="grp-desc" maxlength="500" rows="3" placeholder="De que trata el grupo..."></textarea>
+                </div>
+                <div class="field">
+                    <label for="grp-privacy">Privacidad</label>
+                    <select id="grp-privacy">
+                        <option value="Public">Publico</option>
+                        <option value="Private">Privado</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="group-cancel">Cancelar</button>
+                    <button type="submit" class="btn primary" id="group-submit">Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/groups.js"></script>
+</body>
+</html>

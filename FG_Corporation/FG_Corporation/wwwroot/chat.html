@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FG Corporation — Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-logo" href="feed.html">
+            <img src="assets/logo.jpg" alt="FG Corporation">
+            <span>FG_CORPORATION</span>
+        </a>
+
+        <div class="navbar-tabs is-centered">
+            <a class="navbar-tab" href="feed.html">Feed</a>
+            <a class="navbar-tab" href="mods.html">Mods</a>
+            <a class="navbar-tab" href="groups.html">Grupos</a>
+            <a class="navbar-tab" href="servers.html">Servidores</a>
+            <a class="navbar-tab" href="forums.html">Foros</a>
+            <a class="navbar-tab active" href="chat.html">Chat</a>
+        </div>
+
+        <div class="navbar-user">
+            <a class="navbar-profile" href="profile.html" title="Mi perfil">
+                <span class="navbar-username" id="navbar-username"></span>
+                <div class="avatar-badge" id="navbar-avatar">?</div>
+            </a>
+            <button class="btn-logout" id="logout-btn" type="button">Salir</button>
+        </div>
+    </nav>
+
+    <main class="page-main">
+        <div class="page-head">
+            <div>
+                <h1>Chat</h1>
+                <p>Conversa en privado con otros miembros de la comunidad.</p>
+            </div>
+            <button class="btn primary" id="new-chat-btn" type="button">Nuevo chat</button>
+        </div>
+
+        <div class="chat-layout" id="chat-layout">
+            <!-- Lista de conversaciones -->
+            <aside class="chat-sidebar" id="chat-conv-list"></aside>
+
+            <!-- Panel de la conversacion abierta -->
+            <section class="chat-panel">
+                <div id="chat-empty"></div>
+
+                <div class="chat-thread" id="chat-thread" hidden>
+                    <div class="chat-thread-head">
+                        <button class="link-btn chat-back" id="chat-back" type="button">&larr; Conversaciones</button>
+                        <div class="avatar-badge" id="chat-peer-avatar">?</div>
+                        <span class="chat-peer-name" id="chat-peer-name"></span>
+                    </div>
+
+                    <div class="chat-messages" id="chat-messages"></div>
+
+                    <form class="chat-form" id="chat-form" novalidate>
+                        <div id="chat-alert" class="alert"></div>
+                        <div class="chat-form-row">
+                            <textarea id="chat-input" maxlength="1000" rows="1" placeholder="Escribe un mensaje..."></textarea>
+                            <button type="submit" class="btn primary" id="chat-send">Enviar</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal: nuevo chat (POST /api/chat/conversations) -->
+    <div class="modal-backdrop" id="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chat-modal-title">
+        <div class="modal">
+            <h2 id="chat-modal-title">Nuevo chat</h2>
+            <div id="chat-modal-alert" class="alert"></div>
+            <form id="chat-modal-form" novalidate>
+                <div class="field">
+                    <label for="chat-username">Nombre de usuario</label>
+                    <input type="text" id="chat-username" maxlength="50" required placeholder="Usuario con quien quieres hablar">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="chat-modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn primary" id="chat-modal-submit">Abrir chat</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

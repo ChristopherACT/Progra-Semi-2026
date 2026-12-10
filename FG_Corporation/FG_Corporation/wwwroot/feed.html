@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FG Corporation — Feed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-logo" href="feed.html">
+            <img src="assets/logo.jpg" alt="FG Corporation">
+            <span>FG_CORPORATION</span>
+        </a>
+
+        <div class="navbar-tabs" id="type-tabs">
+            <button class="navbar-tab active" data-type="Image">Fotos</button>
+            <button class="navbar-tab" data-type="Video">Videos</button>
+            <button class="navbar-tab" data-type="Map">Mapas</button>
+            <button class="navbar-tab" data-type="Guide">Guias</button>
+        </div>
+
+        <div class="navbar-user">
+            <button class="btn primary" id="new-post-btn" type="button">+ Publicar</button>
+            <a class="navbar-tab" href="mods.html">Mods</a>
+            <a class="navbar-tab" href="groups.html">Grupos</a>
+            <a class="navbar-tab" href="servers.html">Servidores</a>
+            <a class="navbar-tab" href="chat.html">Chat</a>
+            <a class="navbar-profile" href="profile.html" title="Mi perfil">
+                <span class="navbar-username" id="navbar-username"></span>
+                <div class="avatar-badge" id="navbar-avatar">?</div>
+            </a>
+            <button class="btn-logout" id="logout-btn">Salir</button>
+        </div>
+    </nav>
+
+    <main class="feed-main">
+        <div id="feed-container">
+            <!-- El contenido se llena desde feed.js -->
+        </div>
+    </main>
+
+    <div class="modal-backdrop" id="post-modal" role="dialog" aria-modal="true" aria-labelledby="post-modal-title">
+        <div class="modal">
+            <h2 id="post-modal-title">Nueva publicacion</h2>
+            <div id="post-alert" class="alert"></div>
+            <form id="post-form" novalidate>
+                <div class="post-switch" id="post-type-switch">
+                    <button type="button" class="btn primary" data-ptype="Image">Foto</button>
+                    <button type="button" class="btn" data-ptype="Video">Video</button>
+                </div>
+
+                <div id="photo-section">
+                    <button type="button" class="dropzone" id="post-dropzone">
+                        <span class="dropzone-title">Arrastra tus fotos aqui</span>
+                        <span class="dropzone-sub">o haz clic para elegir · tambien puedes pegar con Ctrl+V</span>
+                    </button>
+                    <input type="file" id="post-file-input" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                    <div class="upload-previews" id="post-previews"></div>
+                </div>
+
+                <div id="video-section" hidden>
+                    <div class="post-switch" id="video-source-switch">
+                        <button type="button" class="btn primary" data-source="file">Subir archivo</button>
+                        <button type="button" class="btn" data-source="link">Pegar enlace</button>
+                    </div>
+
+                    <div id="video-file-box">
+                        <button type="button" class="dropzone" id="video-dropzone">
+                            <span class="dropzone-title">Arrastra tu clip aqui</span>
+                            <span class="dropzone-sub">.mp4 o .webm · maximo 100 MB</span>
+                        </button>
+                        <input type="file" id="video-file-input" accept="video/mp4,video/webm,.mp4,.webm" hidden>
+                        <div class="video-preview" id="video-preview"></div>
+                    </div>
+
+                    <div id="video-link-box" hidden>
+                        <div class="field">
+                            <label for="video-link">Enlace (YouTube, Twitch Clips o Medal.tv)</label>
+                            <input type="url" id="video-link" placeholder="https://www.youtube.com/watch?v=...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="post-title">Titulo</label>
+                    <input type="text" id="post-title" maxlength="150" required placeholder="Mi mejor captura">
+                </div>
+                <div class="field">
+                    <label for="post-desc">Descripcion (opcional)</label>
+                    <textarea id="post-desc" maxlength="1000" placeholder="Cuenta algo sobre la foto..."></textarea>
+                </div>
+                <div class="field">
+                    <label for="post-game">Juego</label>
+                    <select id="post-game">
+                        <option value="">Sin juego</option>
+                    </select>
+                </div>
+                <label class="check-row">
+                    <input type="checkbox" id="post-spoiler">
+                    <span>Marcar como Spoiler</span>
+                </label>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="post-cancel">Cancelar</button>
+                    <button type="submit" class="btn primary" id="post-submit">Publicar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/feed.js"></script>
+</body>
+</html>
